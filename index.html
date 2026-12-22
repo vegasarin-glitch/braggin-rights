@@ -190,7 +190,7 @@ td.luck.neg-l { color: var(--muted); }
 .spark { display: block; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
 .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-.legend .lu::before { background: var(--up); } .legend .ld::before { background: var(--down); } .legend .lk::before { background: var(--gold); }
+.legend .lu::before { background: var(--up); } .legend .ld::before { background: var(--down); } .legend .lk::before { background: var(--gold); } .legend .lr::before { background: var(--gold); } .legend [hidden] { display: none; }
 @media (max-width: 560px) {
   .hide-sm { display: none; }
   th, td { padding: 8px 5px; }
@@ -277,6 +277,13 @@ td.luck.neg-l { color: var(--muted); }
 .po-cons { font-size: 13px; color: var(--muted); }
 .po-cons summary { cursor: pointer; font-family: var(--font-data); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .po-cons ul { margin: 8px 0 0; padding-left: 18px; }
+.tag.risk { background: var(--gold-soft); color: var(--gold); }
+.mover.risk { background: var(--gold-soft); } .mover.risk .rec::before { content: "?"; color: var(--gold); font-size: 11px; }
+.mover.safe { background: var(--up-soft); } .mover.safe .rec::before { content: "✓"; color: var(--up); font-size: 11px; }
+tr.zone-risk td.pos { box-shadow: inset 4px 0 0 var(--gold); color: var(--gold); }
+.po-surv { display: grid; gap: 8px; border-top: 2px solid var(--down); padding-top: 12px; margin-top: 6px; }
+.po-surv h4 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 20px; text-transform: uppercase; color: var(--down); }
+.po-surv > p { margin: 0; font-size: 13px; color: var(--muted); }
 .po-champ { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; background: linear-gradient(135deg, var(--gold-soft), var(--surface) 60%); border: 1px solid var(--line); }
 .po-champ .award { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; color: var(--gold); font-size: 20px; line-height: 1; }
 
@@ -315,7 +322,7 @@ footer p { margin: 0; max-width: 70ch; }
   <section aria-labelledby="h-po" id="playoffs" hidden>
     <div class="sec-head">
       <h2 id="h-po">The playoffs</h2>
-      <p id="poNote">Six teams per division chase the title. The top two seeds get a bye to the semifinals.</p>
+      <p id="poNote">Six teams per division chase the title. The top two seeds get a bye to the semifinals. At the other end, Division A's bottom four fight to stay up.</p>
     </div>
     <div class="po-grid" id="poGrid"></div>
   </section>
@@ -335,7 +342,7 @@ footer p { margin: 0; max-width: 70ch; }
   <section aria-labelledby="h-tables">
     <div class="sec-head">
       <h2 id="h-tables">League tables</h2>
-      <div class="legend"><span class="lu">Promotion zone</span><span class="ld">Relegation zone</span><span class="lk">Luck: wins above what their points earned</span></div>
+      <div class="legend"><span class="lu">Promotion zone</span><span class="ld" id="lgDown">Relegation zone</span><span class="lr" id="lgRisk" hidden>Survival playoff</span><span class="lk">Luck: wins above what their points earned</span></div>
     </div>
     <div class="tables">
       <div class="tabs tab-only" role="tablist" aria-label="Division">
@@ -380,7 +387,7 @@ footer p { margin: 0; max-width: 70ch; }
      finalWeeks: weeks with final results; liveWeek: week in progress, or null -->
 <script type="application/json" id="league-data">
 {
- "updated": "2026-12-16T09:47:38-08:00",
+ "updated": "2026-12-21T18:46:58-08:00",
  "finalWeeks": 14,
  "liveWeek": null,
  "regularWeeks": 14,
@@ -442,7 +449,7 @@ footer p { margin: 0; max-width: 70ch; }
     2018.78,
     1791.28,
     "W-3",
-    12
+    13
    ],
    [
     "Utah Get Me 2A",
@@ -460,7 +467,7 @@ footer p { margin: 0; max-width: 70ch; }
     1747.16,
     1745.64,
     "L-1",
-    34
+    35
    ],
    [
     "Cardiac Kids",
@@ -469,7 +476,7 @@ footer p { margin: 0; max-width: 70ch; }
     1732.42,
     1742.5,
     "W-1",
-    7
+    8
    ],
    [
     "Water Boy",
@@ -487,7 +494,7 @@ footer p { margin: 0; max-width: 70ch; }
     1617.12,
     1935.72,
     "W-1",
-    18
+    19
    ],
    [
     "The Dart Side",
@@ -525,7 +532,7 @@ footer p { margin: 0; max-width: 70ch; }
     1727.32,
     1515.9,
     "W-1",
-    42
+    43
    ],
    [
     "Gridiron Girl",
@@ -561,7 +568,7 @@ footer p { margin: 0; max-width: 70ch; }
     1510.78,
     1627.48,
     "W-2",
-    23
+    24
    ],
    [
     "Ceedeez Nuts",
@@ -1507,12 +1514,12 @@ footer p { margin: 0; max-width: 70ch; }
   "A": [
    {
     "week": 15,
-    "status": "upcoming",
+    "status": "live",
     "championship": [
      {
       "a": "Andy Nederlander",
       "seedA": 1,
-      "sa": 0.0,
+      "sa": 183.94,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1520,7 +1527,7 @@ footer p { margin: 0; max-width: 70ch; }
      {
       "a": "Candy Cadbury",
       "seedA": 2,
-      "sa": 0.0,
+      "sa": 117.78,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1528,25 +1535,25 @@ footer p { margin: 0; max-width: 70ch; }
      {
       "a": "Cardiac Kids",
       "seedA": 6,
-      "sa": 0.0,
+      "sa": 91.3,
       "b": "Black Crush",
       "seedB": 3,
-      "sb": 0.0
+      "sb": 137.68
      },
      {
       "a": "Nosferatu",
       "seedA": 5,
-      "sa": 0.0,
+      "sa": 123.86,
       "b": "Utah Get Me 2A",
       "seedB": 4,
-      "sb": 0.0
+      "sb": 169.28
      }
     ],
     "consolation": [
      {
       "a": "Getaway Broncos",
       "seedA": 10,
-      "sa": 0.0,
+      "sa": 125.48,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1554,7 +1561,7 @@ footer p { margin: 0; max-width: 70ch; }
      {
       "a": "The Dart Side",
       "seedA": 9,
-      "sa": 0.0,
+      "sa": 93.38,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1562,7 +1569,7 @@ footer p { margin: 0; max-width: 70ch; }
      {
       "a": "Water Boy",
       "seedA": 7,
-      "sa": 0.0,
+      "sa": 115.5,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1570,7 +1577,7 @@ footer p { margin: 0; max-width: 70ch; }
      {
       "a": "my ball zach ertz",
       "seedA": 8,
-      "sa": 0.0,
+      "sa": 71.82,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1581,20 +1588,20 @@ footer p { margin: 0; max-width: 70ch; }
   "G": [
    {
     "week": 15,
-    "status": "upcoming",
+    "status": "live",
     "championship": [
      {
       "a": "The Sun",
       "seedA": 6,
-      "sa": 0.0,
+      "sa": 106.3,
       "b": "Gridiron Girl",
       "seedB": 3,
-      "sb": 0.0
+      "sb": 118.08
      },
      {
       "a": "chase's Amazing Team",
       "seedA": 1,
-      "sa": 0.0,
+      "sa": 154.14,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1602,15 +1609,15 @@ footer p { margin: 0; max-width: 70ch; }
      {
       "a": "Crushin’ Ballz",
       "seedA": 4,
-      "sa": 0.0,
+      "sa": 137.68,
       "b": "Just Win Baby",
       "seedB": 5,
-      "sb": 0.0
+      "sb": 123.08
      },
      {
       "a": "King Edward",
       "seedA": 2,
-      "sa": 0.0,
+      "sa": 135.06,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1620,7 +1627,7 @@ footer p { margin: 0; max-width: 70ch; }
      {
       "a": "Gordon Grinders",
       "seedA": 9,
-      "sa": 0.0,
+      "sa": 105.78,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1628,7 +1635,7 @@ footer p { margin: 0; max-width: 70ch; }
      {
       "a": "Chiefs Fantasy Climb",
       "seedA": 8,
-      "sa": 0.0,
+      "sa": 87.9,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1636,7 +1643,7 @@ footer p { margin: 0; max-width: 70ch; }
      {
       "a": "MCK",
       "seedA": 10,
-      "sa": 0.0,
+      "sa": 110.44,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1644,7 +1651,7 @@ footer p { margin: 0; max-width: 70ch; }
      {
       "a": "Ceedeez Nuts",
       "seedA": 7,
-      "sa": 0.0,
+      "sa": 84.58,
       "b": null,
       "seedB": null,
       "sb": null
@@ -1678,8 +1685,36 @@ footer p { margin: 0; max-width: 70ch; }
   const allStand = [...STAND.A, ...STAND.G];
   const rowOf = (t) => allStand.find((r) => r[0] === t);
   const rankOf = (d, t) => STAND[d].findIndex((r) => r[0] === t) + 1;
+  // Knockout tracking: a team is alive until it loses a finished game to another team that was still alive.
+  // Division A's bottom four play a survival bracket: the winner stays up, the other three go down.
+  const PO = DATA.playoffs || {};
+  const PO_WEEKS = DATA.playoffWeeks || [];
+  const FINAL_WK = PO_WEEKS[PO_WEEKS.length - 1];
+  const IN_PO = !!(PO.A && PO.A.length);
+  function knockout(d, key, field) {
+    const alive = new Set(field), real = new Set();
+    let champ = null;
+    for (const r of PO[d] || []) {
+      const before = new Set(alive);
+      for (const g of r[key]) {
+        if (!g.b) { if (before.has(g.a)) real.add(g); continue; }
+        if (!before.has(g.a) || !before.has(g.b)) continue;
+        real.add(g);
+        if (r.status === "final" && g.sa !== g.sb) {
+          alive.delete(g.sa > g.sb ? g.b : g.a);
+          if (r.week === FINAL_WK) champ = g.sa > g.sb ? g.a : g.b;
+        }
+      }
+    }
+    return { alive, real, champ };
+  }
+  const DROP_FIELD = STAND.A.slice(-(ZONE + 1)).map((r) => r[0]);
+  const SURV = knockout("A", "consolation", DROP_FIELD);
+  const CUP = { A: knockout("A", "championship", STAND.A.slice(0, 6).map((r) => r[0])), G: knockout("G", "championship", STAND.G.slice(0, 6).map((r) => r[0])) };
+  const dropState = (t) => !DROP_FIELD.includes(t) ? "" : SURV.champ === t ? "safe" : SURV.alive.has(t) ? "risk" : "down";
   const zoneOf = (t) => {
     const d = divOf[t], r = rankOf(d, t);
+    if (d === "A" && IN_PO) return dropState(t) === "safe" ? "" : dropState(t);
     if (d === "A" && r > STAND.A.length - ZONE) return "down";
     if (d === "G" && r <= ZONE) return "up";
     return "";
@@ -1735,9 +1770,13 @@ footer p { margin: 0; max-width: 70ch; }
   const lastUp = STAND.G[ZONE - 1], firstOut = STAND.G[ZONE];
   const tiedUp = STAND.G.filter((r) => r[2] === lastUp[2] && r[3] === lastUp[3]).length;
   $("pyramid").innerHTML = `
-    <div class="tier a"><header><h3>Division A</h3><span class="eyebrow">Going down</span></header>
-      ${downs.map((r) => moverRow(r, "down", "A")).join("")}
-      <p class="cutnote">Last safe spot: <b>${esc(safeA[0])}</b> (${ord(STAND.A.length - ZONE)}), ${gapText(safeA, firstDown)} over ${esc(firstDown[0])}.${downs.some((r) => COMMISH.has(r[0])) ? " Not even the commissioner is safe." : ""}</p></div>
+    <div class="tier a"><header><h3>Division A</h3><span class="eyebrow">${IN_PO && !SURV.champ ? "One stays, three go down" : "Going down"}</span></header>
+      ${IN_PO ? STAND.A.slice(-(ZONE + 1)).map((r) => moverRow(r, dropState(r[0]), "A")).join("")
+        + `<p class="cutnote">${SURV.champ ? `<b>${esc(SURV.champ)}</b> won the survival playoff and stays in Division A. The other three are relegated.`
+          : SURV.alive.size < DROP_FIELD.length ? `<b>${[...SURV.alive].map(esc).join(" and ")}</b> play for the last safe spot. ▼ marks teams already relegated.`
+          : "The bottom four play off in weeks 16 and 17. The winner stays in Division A; the other three are relegated."}</p></div>`
+        : downs.map((r) => moverRow(r, "down", "A")).join("") + `
+      <p class="cutnote">Last safe spot: <b>${esc(safeA[0])}</b> (${ord(STAND.A.length - ZONE)}), ${gapText(safeA, firstDown)} over ${esc(firstDown[0])}.${downs.some((r) => COMMISH.has(r[0])) ? " Not even the commissioner is safe." : ""}</p></div>`}
     <div class="swap" aria-hidden="true"><span class="u">▲</span><small>Promotion · Relegation</small><span class="d">▼</span></div>
     <div class="tier g"><header><h3>Division G</h3><span class="eyebrow">Going up</span></header>
       ${ups.map((r) => moverRow(r, "up", "G")).join("")}
@@ -1747,9 +1786,6 @@ footer p { margin: 0; max-width: 70ch; }
   const upd = new Date(DATA.updated);
   const updText = upd.toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT";
   // ---- Playoff state ----
-  const PO = DATA.playoffs || {};
-  const PO_WEEKS = DATA.playoffWeeks || [];
-  const IN_PO = !!(PO.A && PO.A.length);
   const REG_DONE = DATA.regularWeeks && FINAL_WEEKS >= DATA.regularWeeks;
   const roundName = (w) => { const i = PO_WEEKS.indexOf(w), n = PO_WEEKS.length; return i === n - 1 ? "Championship" : i === n - 2 ? "Semifinals" : "Quarterfinals"; };
   const statusName = { upcoming: "Not started yet", live: "In progress", final: "Final" };
@@ -1764,7 +1800,7 @@ footer p { margin: 0; max-width: 70ch; }
   }
   if (REG_DONE) {
     $("h-py").textContent = "Promotion and relegation";
-    $("pySub").textContent = "The regular season is over. Going by the final regular-season table, these six teams swap divisions next season.";
+    $("pySub").textContent = "The regular season is over. Division G\u2019s top three go up. In Division A, the bottom four play for one safe spot, and three go down.";
   }
   $("awNote").textContent = `${REG_DONE ? "Regular-season" : "Season"} records from weeks 1 to ${FINAL_WEEKS}, both divisions combined.`;
   $("footNote").textContent = `Data from the two Yahoo Fantasy leagues, Braggin' Rights 2026 (A) and (G). Last updated ${updText}. Standings cover weeks 1 to ${FINAL_WEEKS}.` + (LIVE_WEEK ? ` Week ${LIVE_WEEK} scores are a snapshot from that time.` : "") + (IN_PO && curRound.status === "live" ? ` Playoff scores are a snapshot from that time.` : "");
@@ -1773,24 +1809,42 @@ footer p { margin: 0; max-width: 70ch; }
   if (IN_PO) {
     $("playoffs").hidden = false;
     const side = (t, seed, s, win, show) => `<div class="t ${win === true ? "win" : win === false ? "lose" : ""}"><span class="seed">${seed}</span>${crest(t, "sm")}<span class="nm">${esc(t)}</span></div><div class="s">${show ? f2(s) : "–"}</div>`;
-    const poGame = (g, st) => {
+    const poGame = (g, st, label) => {
       const show = st !== "upcoming", done = st === "final";
       const aw = done ? g.sa > g.sb : null, bw = done ? g.sb > g.sa : null;
       const m = Math.abs(g.sa - g.sb);
       const foot = st === "upcoming" ? "Kicks off this week" : m === 0 ? "All square" : `${g.sa > g.sb ? esc(g.a) : esc(g.b)} ${done ? "wins" : "leads"} by ${f2(m)}`;
-      return `<div class="game">${side(g.a, g.seedA, g.sa, aw, show)}${side(g.b, g.seedB, g.sb, bw, show)}<div class="foot">${foot}</div></div>`;
+      return `<div class="game">${label ? `<div class="foot">${label}</div>` : ""}${side(g.a, g.seedA, g.sa, aw, show)}${side(g.b, g.seedB, g.sb, bw, show)}<div class="foot">${foot}</div></div>`;
     };
+    // Division A survival playoff
+    function survival() {
+      const names = { [FINAL_WK]: "Survival final", [FINAL_WK - 1]: "Survival semifinals" };
+      const seedOf = (t) => rankOf("A", t);
+      const rounds = PO.A.filter((r) => r.week >= FINAL_WK - 1);
+      const row = (t, note) => `<div class="po-bye"><span class="seed">${seedOf(t)}</span>${crest(t, "sm")}<b>${esc(t)}</b><small>${note}</small></div>`;
+      let html = rounds.map((r) => {
+        const gs = r.consolation.filter((g) => g.b).sort((x, y) => SURV.real.has(y) - SURV.real.has(x));
+        return `<div class="po-round"><div class="eyebrow"><span>Week ${r.week} · ${names[r.week]}</span><span class="rs">${statusName[r.status] || ""}</span></div>${gs.map((g) => poGame(g, r.status, SURV.real.has(g) ? "" : "Placement game")).join("")}</div>`;
+      }).join("");
+      if (!rounds.length) html = DROP_FIELD.map((t) => row(t, "Plays from week " + (FINAL_WK - 1))).join("");
+      const seen = new Set(rounds.map((r) => r.week));
+      if (!seen.has(FINAL_WK - 1)) html += `<div class="po-next">Week ${FINAL_WK - 1} · Survival semifinals: lose and you're relegated.</div>`;
+      if (!seen.has(FINAL_WK)) html += `<div class="po-next">Week ${FINAL_WK} · Survival final: the winner stays up.</div>`;
+      const done = SURV.champ ? `<div class="po-champ">${crest(SURV.champ, "lg")}<div><span class="award">Staying up</span><br><b>${esc(SURV.champ)}</b></div></div>` : "";
+      return `<div class="po-surv"><h4>Survival playoff</h4><p>Seeds 7 to 10. One stays in Division A, three are relegated.</p>${done}${html}</div>`;
+    }
     $("poGrid").innerHTML = ["A", "G"].map((d) => {
       const rounds = PO[d] || [];
       const body = rounds.map((r) => {
-        const games = r.championship.map((g) => g.b ? poGame(g, r.status)
+        const games = [...r.championship].sort((x, y) => CUP[d].real.has(y) - CUP[d].real.has(x)).map((g) => g.b ? poGame(g, r.status, CUP[d].real.has(g) ? "" : "Placement game")
           : `<div class="po-bye"><span class="seed">${g.seedA}</span>${crest(g.a, "sm")}<b>${esc(g.a)}</b><small>Bye to the semifinals</small></div>`).join("");
-        const cons = r.consolation.length ? `<details class="po-cons"><summary>Consolation bracket</summary><ul>${r.consolation.map((g) => `<li>${esc(g.a)} (${g.seedA})${g.b ? ` vs ${esc(g.b)} (${g.seedB})${r.status !== "upcoming" ? `: ${f2(g.sa)} to ${f2(g.sb)}` : ""}` : ": bye this week"}</li>`).join("")}</ul></details>` : "";
+        const cons = d === "G" && r.consolation.length ? `<details class="po-cons"><summary>Consolation bracket</summary><ul>${r.consolation.map((g) => `<li>${esc(g.a)} (${g.seedA})${g.b ? ` vs ${esc(g.b)} (${g.seedB})${r.status !== "upcoming" ? `: ${f2(g.sa)} to ${f2(g.sb)}` : ""}` : ": bye this week"}</li>`).join("")}</ul></details>` : "";
         return `<div class="po-round"><div class="eyebrow"><span>Week ${r.week} · ${roundName(r.week)}</span><span class="rs">${statusName[r.status] || ""}</span></div>${games}${cons}</div>`;
       }).join("");
       const played = new Set(rounds.map((r) => r.week));
       const next = PO_WEEKS.filter((w) => !played.has(w)).map((w) => `<div class="po-next">Week ${w} · ${roundName(w)}: matchups are set once the previous round is final.</div>`).join("");
-      return `<div class="po-div ${d.toLowerCase()}"><h3>Division ${d}</h3>${body}${next}</div>`;
+      const cup = CUP[d].champ ? `<div class="po-champ">${crest(CUP[d].champ, "lg")}<div><span class="award">Division ${d} champion</span><br><b>${esc(CUP[d].champ)}</b></div></div>` : "";
+      return `<div class="po-div ${d.toLowerCase()}"><h3>Division ${d}</h3>${cup}${body}${next}${d === "A" ? survival() : ""}</div>`;
     }).join("");
   }
 
@@ -1818,7 +1872,7 @@ footer p { margin: 0; max-width: 70ch; }
     for (const d of ["A", "G"]) {
       $("md" + d).innerHTML = WEEKS[d][w - 1].map(([a, sa, sb, b]) => {
         const aw = sa > sb, margin = Math.abs(sa - sb);
-        const tag = (t) => { const z = zoneOf(t); return z ? `<span class="tag ${z}">${z === "up" ? "Promo" : "Drop"}</span>` : ""; };
+        const tag = (t) => { const z = zoneOf(t); return z ? `<span class="tag ${z}">${{ up: "Promo", down: "Drop", risk: "At risk" }[z]}</span>` : ""; };
         let foot = live ? (margin === 0 ? (sa === 0 ? "Not started yet" : "All square") : `${aw ? esc(a) : esc(b)} leads by ${f2(margin)}`) : `${aw ? esc(a) : esc(b)} by ${f2(margin)}`;
         if (!live && margin < 1) foot += " · photo finish";
         else if (!live && margin >= 60) foot += " · blowout";
@@ -1854,8 +1908,9 @@ footer p { margin: 0; max-width: 70ch; }
     const body = rows.map((r, i) => {
       const pos = i + 1, cls = [];
       if (d === "G" && pos <= ZONE) cls.push("zone-up");
-      if (d === "A" && pos > n - ZONE) cls.push("zone-down");
-      if ((d === "G" && pos === ZONE) || (d === "A" && pos === n - ZONE)) cls.push("cut");
+      const z = d === "A" ? zoneOf(r[0]) : "";
+      if (z) cls.push("zone-" + z);
+      if ((d === "G" && pos === ZONE) || (d === "A" && pos === n - ZONE - (IN_PO ? 1 : 0))) cls.push("cut");
       const badges = (COMMISH.has(r[0]) ? `<span class="badge commish">Commish</span>` : "")
         + (r[0] === fraud[0] ? `<span class="badge fraud">Fraud</span>` : "")
         + (r[0] === blackCat[0] ? `<span class="badge cat">Most PA</span>` : "");
@@ -1871,6 +1926,12 @@ footer p { margin: 0; max-width: 70ch; }
     $("tbl" + d).innerHTML = head + "<tbody>" + body + "</tbody>";
   }
   renderTable("A"); renderTable("G");
+  if (IN_PO) {
+    const st = DROP_FIELD.map(dropState);
+    $("lgRisk").hidden = !st.includes("risk");
+    $("lgDown").hidden = !st.includes("down");
+    $("lgDown").textContent = "Relegated";
+  }
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
     const d = t.dataset.div;
     document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
